@@ -7,6 +7,7 @@
     <p><strong>Duration:</strong> {{ $course->duration }} weeks</p>
     <p><strong>Fee:</strong> {{ number_format($course->fee, 2) }}</p>
     <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
+    <p><strong>Owner:</strong> {{ $course->user?->name }} (user_id: {{ $course->user_id }})</p>
     <p><strong>Active:</strong> {{ $course->is_active ? 'Yes' : 'No' }}</p>
 
     <a href="{{ route('courses.edit', $course) }}" class="btn">Edit Course</a>

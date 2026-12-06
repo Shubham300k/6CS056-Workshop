@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
+    // user_id is NOT fillable: the owner is always set from the logged-in user
     protected $fillable = [
         'name',
         'description',
@@ -21,5 +22,10 @@ class Course extends Model
             'is_active' => 'boolean',
             'fee'       => 'decimal:2',
         ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

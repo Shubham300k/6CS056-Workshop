@@ -12,7 +12,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Logged-out users who open a protected page go to Login with a message
+        $middleware->redirectGuestsTo(function (Request $request) {
+            session()->flash('error', 'Please log in to access that page.');
+
+            return route('login');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -47,3 +47,8 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 
 .inline-form { display: inline; }
+
+.navbar .nav-user { color: #d1d5db; margin-left: 20px; font-size: 14px; }
+.navbar .nav-logout { margin-left: 12px; }
+.form-group input[type="password"] { width: 100%; max-width: 400px; padding: 6px; }
+.alert-error { background: #fce8e6; color: #c5221f; }
