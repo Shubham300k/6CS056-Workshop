@@ -18,6 +18,43 @@ class CourseController extends Controller
         return view('course.list', ['courses' => $courses]);
     }
 
+    /**
+     * Workshop 5: search courses by name and return JSON.
+     * Example: /courses/search?search=laravel
+     */
+    public function search(Request $request)
+    {
+        // Extract the search parameter
+        $search = trim((string) $request->query('search', ''));
+
+        // Build the course query:
+        // admin searches all courses, a normal user only their own
+        $query = $request->user()->role === 'admin'
+            ? Course::query()
+            : $request->user()->courses();
+
+        // Courses whose name contains the search term
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->with('user')->latest()->get();
+
+        // Return the matching courses as JSON
+        return response()->json([
+            'courses' => $courses->map(fn (Course $course) => [
+                'id'         => $course->id,
+                'name'       => $course->name,
+                'duration'   => $course->duration,
+                'fee'        => (float) $course->fee,
+                'difficulty' => $course->difficulty,
+                'is_active'  => $course->is_active,
+                'user_id'    => $course->user_id,
+                'owner'      => $course->user?->name,
+            ]),
+        ]);
+    }
+
     public function create()
     {
         return view('course.create');
