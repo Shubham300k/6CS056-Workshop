@@ -141,9 +141,9 @@
                         <td class="px-4 py-3 text-sm whitespace-nowrap">${escapeHtml(student.phone)}</td>
                         <td class="px-4 py-3 text-sm whitespace-nowrap">
                             <div class="flex items-center gap-3">
-                                <a href="/students/${student.id}" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">View</a>
-                                <a href="/students/${student.id}/edit" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">Edit</a>
-                                <form action="/students/${student.id}" method="POST" class="inline"
+                                <a href="{{ url('students') }}/${student.id}" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">View</a>
+                                <a href="{{ url('students') }}/${student.id}/edit" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">Edit</a>
+                                <form action="{{ url('students') }}/${student.id}" method="POST" class="inline"
                                       onsubmit="return confirm('Are you sure you want to delete this record?')">
                                     <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                     <input type="hidden" name="_method" value="DELETE">
